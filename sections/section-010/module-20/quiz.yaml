@@ -1,0 +1,149 @@
+# Knowledge check for section 010, module 20. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats164-010-02
+course_id: ATS164
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Why Kubernetes And Cloud Native
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats164-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell an imperative command from a declarative manifest.
+  source_readings:
+  - sections/section-010/module-20/course-010-imperative-and-declarative.md
+  prompt: You run `kubectl apply -f scout.yaml` twice with the same file. What does the second run print?
+  options:
+  - id: a
+    text: An error, because the Deployment already exists.
+    explanation: That is what `kubectl create` does on a second run.
+  - id: b
+    text: '`deployment.apps/scout unchanged`'
+    explanation: Correct. Apply compares the file with the live object and sends only differences.
+  - id: c
+    text: '`deployment.apps/scout created`, with three more pods.'
+    explanation: Apply does not create a second copy of the same object.
+  - id: d
+    text: '`deployment.apps/scout configured`, and every pod restarts.'
+    explanation: Nothing differs, so nothing is configured.
+  correct_option: b
+  explanation: '`kubectl apply` is idempotent: applying the same file again changes nothing.'
+- id: ats164-010-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain desired state and current state.
+  source_readings:
+  - sections/section-010/module-20/course-010-imperative-and-declarative.md
+  - sections/section-010/module-20/course-020-controllers-and-the-reconcile-loop.md
+  prompt: Which field of a Kubernetes object holds the desired state?
+  options:
+  - id: a
+    text: '`spec`'
+    explanation: Correct. The manifest you write is mostly the `spec`.
+  - id: b
+    text: '`status`'
+    explanation: '`status` reports the current state.'
+  - id: c
+    text: '`metadata`'
+    explanation: '`metadata` holds the name, namespace, labels and annotations.'
+  - id: d
+    text: '`kind`'
+    explanation: '`kind` names the type of object.'
+  correct_option: a
+  explanation: '`spec` is what you want; `status` is what the cluster reports.'
+- id: ats164-010-02-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the reconcile loop.
+  source_readings:
+  - sections/section-010/module-20/course-020-controllers-and-the-reconcile-loop.md
+  prompt: Which order matches the reconcile loop of a controller?
+  options:
+  - id: a
+    text: Act, then stop.
+    explanation: A controller does not stop after one action.
+  - id: b
+    text: Compare, act, and wait for a person to start the next run.
+    explanation: The loop runs on its own.
+  - id: c
+    text: Observe the desired and current state, compare them, act, and repeat.
+    explanation: Correct. The loop keeps running for as long as the controller runs.
+  - id: d
+    text: Read the manifest file from your laptop, then create pods.
+    explanation: Controllers read objects from the API server, not files on your laptop.
+  correct_option: c
+  explanation: Controllers observe, compare and act, again and again.
+- id: ats164-010-02-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Follow the chain from Deployment to pods.
+  source_readings:
+  - sections/section-010/module-20/course-020-controllers-and-the-reconcile-loop.md
+  prompt: Which object creates the pods of a Deployment directly?
+  options:
+  - id: a
+    text: The Deployment itself.
+    explanation: The Deployment creates a ReplicaSet, not pods.
+  - id: b
+    text: The kubelet, from the manifest file.
+    explanation: The kubelet runs pods that already exist as objects.
+  - id: c
+    text: The scheduler.
+    explanation: The scheduler picks a node for a pod; it does not create the pod object.
+  - id: d
+    text: A ReplicaSet that the Deployment created.
+    explanation: Correct. The pods name the ReplicaSet in `ownerReferences`.
+  correct_option: d
+  explanation: 'Deployment, then ReplicaSet, then pods: each level is managed by its own controller.'
+- id: ats164-010-02-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why a bare pod is not replaced.
+  source_readings:
+  - sections/section-010/module-20/course-020-controllers-and-the-reconcile-loop.md
+  prompt: You create a pod with `kubectl run drifter ...` and then delete it. What happens?
+  options:
+  - id: a
+    text: A new `drifter` pod starts on another node.
+    explanation: Nothing owns the pod, so nothing replaces it.
+  - id: b
+    text: The pod stays deleted, because no controller owns it.
+    explanation: Correct. A bare pod has no `ownerReferences`.
+  - id: c
+    text: The Deployment named `drifter` starts a new pod.
+    explanation: '`kubectl run` creates no Deployment.'
+  - id: d
+    text: The kubelet restarts it after 5 minutes.
+    explanation: The kubelet restarts containers of existing pods, not deleted pods.
+  correct_option: b
+  explanation: Only pods owned by a controller, such as a ReplicaSet, are replaced after a delete.
+- id: ats164-010-02-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what happens to drift at the next apply.
+  source_readings:
+  - sections/section-010/module-20/course-030-apply-a-manifest.md
+  prompt: 'The file says `replicas: 4`. A colleague runs `kubectl scale ... --replicas=6`. You then run `kubectl apply -f` with the file. How many replicas does the Deployment want afterwards?'
+  options:
+  - id: a
+    text: 6, because the newest change wins.
+    explanation: The apply is the newest change, and it carries 4.
+  - id: b
+    text: 10, because the two values add up.
+    explanation: Replica counts are not added.
+  - id: c
+    text: 4, because the apply sets the fields in the file.
+    explanation: Correct. The file wins, and the extra pods are deleted.
+  - id: d
+    text: The apply fails with a conflict.
+    explanation: Client-side apply overwrites the field without an error.
+  correct_option: c
+  explanation: A change made by hand is drift; the next apply of the file undoes it.

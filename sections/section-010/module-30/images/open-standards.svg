@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" role="img" aria-labelledby="title desc">
+  <title id="title">Open standards around the kubelet</title>
+  <desc id="desc">The kubelet sits in the middle of a node. Through CRI it talks to the container runtime, containerd, which pulls OCI images from a registry and calls the CNI network plugin, kindnet. Through CSI, Kubernetes talks to a storage driver.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; }
+    .ask { fill: #fff7e0; stroke: #b7791f; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; }
+    .drop { fill: #fde8e8; stroke: #c53030; }
+    .box, .ask, .ok, .drop { stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .good { fill: #2f855a; }
+    .bad { fill: #c53030; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .okline { fill: none; stroke: #2f855a; stroke-width: 1.75; }
+    .dashed { fill: none; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#2f855a" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowbad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#c53030" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+<rect class="frame" x="20" y="20" width="560" height="340" rx="10"/>
+  <text class="label" x="40" y="45">NODE</text>
+  <rect class="ask" x="230" y="60" width="160" height="50" rx="8"/>
+  <text class="strong" x="310" y="90" text-anchor="middle">kubelet</text>
+  <rect class="box" x="60" y="170" width="200" height="60" rx="8"/>
+  <text class="strong" x="160" y="196" text-anchor="middle">container runtime</text>
+  <text class="code" x="160" y="218" text-anchor="middle">containerd</text>
+  <rect class="box" x="60" y="280" width="200" height="60" rx="8"/>
+  <text class="strong" x="160" y="306" text-anchor="middle">network plugin</text>
+  <text class="code" x="160" y="328" text-anchor="middle">kindnet</text>
+  <rect class="box" x="350" y="170" width="200" height="60" rx="8"/>
+  <text class="strong" x="450" y="196" text-anchor="middle">storage driver</text>
+  <text class="code" x="450" y="218" text-anchor="middle">any CSI driver</text>
+  <path class="line" d="M280 110 L180 168" marker-end="url(#arrow)"/>
+  <text class="strong" x="200" y="140">CRI</text>
+  <path class="line" d="M340 110 L430 168" marker-end="url(#arrow)"/>
+  <text class="strong" x="400" y="140">CSI</text>
+  <path class="line" d="M160 230 L160 278" marker-end="url(#arrow)"/>
+  <text class="strong" x="170" y="260">CNI</text>
+  <rect class="ok" x="620" y="170" width="160" height="60" rx="8"/>
+  <text class="strong" x="700" y="196" text-anchor="middle">registry</text>
+  <text class="code" x="700" y="218" text-anchor="middle">OCI images</text>
+  <path class="okline" d="M700 232 L700 252 L240 252 L240 234" fill="none" marker-end="url(#arrowok)"/>
+  <text class="strong" x="440" y="272">OCI</text>
+</svg>

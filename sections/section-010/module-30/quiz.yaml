@@ -1,0 +1,192 @@
+# Knowledge check for section 010, module 30. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats164-010-03
+course_id: ATS164
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Why Kubernetes And Cloud Native
+placement:
+  position: after
+  reading: sections/section-010/module-30/course-100-summary.md
+questions:
+- id: ats164-010-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what the CNCF does.
+  source_readings:
+  - sections/section-010/module-30/course-010-the-cncf-and-its-projects.md
+  prompt: Which statement about the Cloud Native Computing Foundation is correct?
+  options:
+  - id: a
+    text: It writes the code of every CNCF project.
+    explanation: Each project's own maintainers write the code.
+  - id: b
+    text: It gives projects a neutral home and owns their trademarks.
+    explanation: Correct. Technical decisions stay with the maintainers.
+  - id: c
+    text: Member companies vote on the technical design of each project.
+    explanation: Membership does not buy technical control.
+  - id: d
+    text: It is a company that sells Kubernetes.
+    explanation: The CNCF is a non-profit foundation in the Linux Foundation.
+  correct_option: b
+  explanation: The CNCF offers neutral ownership, services and events; maintainers keep the technical decisions.
+- id: ats164-010-03-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the CNCF maturity levels in order.
+  source_readings:
+  - sections/section-010/module-30/course-010-the-cncf-and-its-projects.md
+  prompt: In which order does a CNCF project move through the maturity levels?
+  options:
+  - id: a
+    text: Incubating, sandbox, graduated
+    explanation: Sandbox is the entry level.
+  - id: b
+    text: Alpha, beta, stable
+    explanation: Those are the stages of a Kubernetes feature.
+  - id: c
+    text: Sandbox, incubating, graduated
+    explanation: Correct. The TOC approves each move.
+  - id: d
+    text: Sandbox, graduated, incubating
+    explanation: Graduated is the highest level.
+  correct_option: c
+  explanation: Sandbox, incubating, graduated; Kubernetes graduated first, in 2018.
+- id: ats164-010-03-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what graduation requires.
+  source_readings:
+  - sections/section-010/module-30/course-010-the-cncf-and-its-projects.md
+  prompt: Which of these is required before a CNCF project can graduate?
+  options:
+  - id: a
+    text: An independent security audit.
+    explanation: Correct. Graduated projects also need users and committers from several organisations.
+  - id: b
+    text: A paid support offering.
+    explanation: Graduation does not need a commercial product.
+  - id: c
+    text: Committers from one single company.
+    explanation: Graduation needs committers from several organisations.
+  - id: d
+    text: A release of version 2.0.
+    explanation: Version numbers play no part.
+  correct_option: a
+  explanation: A graduated project has many production users, diverse committers, mature governance and a passed security audit.
+- id: ats164-010-03-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Describe how the Kubernetes community is organised.
+  source_readings:
+  - sections/section-010/module-30/course-020-how-kubernetes-is-made.md
+  prompt: A change to how the kubelet runs pods on a node is owned by which group?
+  options:
+  - id: a
+    text: SIG Docs
+    explanation: SIG Docs owns the documentation.
+  - id: b
+    text: SIG Node
+    explanation: Correct. SIG Node owns the kubelet.
+  - id: c
+    text: The CNCF Technical Oversight Committee
+    explanation: The TOC decides project maturity levels, not Kubernetes code.
+  - id: d
+    text: SIG Release
+    explanation: SIG Release owns the release process.
+  correct_option: b
+  explanation: Each special interest group owns one area of Kubernetes.
+- id: ats164-010-03-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the stages of a Kubernetes feature.
+  source_readings:
+  - sections/section-010/module-30/course-020-how-kubernetes-is-made.md
+  prompt: A new Kubernetes feature has just been merged as alpha. What is true?
+  options:
+  - id: a
+    text: It is on by default and kept compatible.
+    explanation: That describes stable features.
+  - id: b
+    text: It is off by default and can change or disappear in any release.
+    explanation: Correct. Alpha features sit behind a feature gate.
+  - id: c
+    text: It is ready for production because it has been released.
+    explanation: Alpha features are not for production systems.
+  - id: d
+    text: It must first become sandbox.
+    explanation: Sandbox is a CNCF project level, not a feature stage.
+  correct_option: b
+  explanation: Features move alpha, beta, stable; alpha is off by default and may change.
+- id: ats164-010-03-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the Kubernetes release cycle.
+  source_readings:
+  - sections/section-010/module-30/course-020-how-kubernetes-is-made.md
+  prompt: About how often does Kubernetes ship a new minor version?
+  options:
+  - id: a
+    text: Every month
+    explanation: Monthly releases are patch releases.
+  - id: b
+    text: About three times a year
+    explanation: Correct. The newest three minor versions are supported.
+  - id: c
+    text: Once every two years
+    explanation: That is far too slow.
+  - id: d
+    text: Only when the CNCF votes for one
+    explanation: SIG Release runs a fixed schedule.
+  correct_option: b
+  explanation: About three minor versions a year, each with about 14 months of patches.
+- id: ats164-010-03-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the open standard for each job.
+  source_readings:
+  - sections/section-010/module-30/course-030-open-standards.md
+  prompt: Which interface does the kubelet use to talk to containerd?
+  options:
+  - id: a
+    text: CNI
+    explanation: CNI connects to the network plugin.
+  - id: b
+    text: CSI
+    explanation: CSI connects to storage drivers.
+  - id: c
+    text: OCI
+    explanation: OCI defines image and runtime formats, not the kubelet API.
+  - id: d
+    text: CRI
+    explanation: Correct. Any runtime that speaks CRI can run Kubernetes pods.
+  correct_option: d
+  explanation: CRI is the gRPC API between the kubelet and the container runtime.
+- id: ats164-010-03-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find the standards at work on a cluster.
+  source_readings:
+  - sections/section-010/module-30/course-030-open-standards.md
+  prompt: An image was built with Docker. After dockershim was removed in Kubernetes 1.24, can a containerd node still run it?
+  options:
+  - id: a
+    text: No, it must be rebuilt with containerd.
+    explanation: containerd does not build images and does not need to.
+  - id: b
+    text: Yes, because the image follows the OCI image specification.
+    explanation: Correct. Every OCI runtime runs it.
+  - id: c
+    text: Only if Docker Engine is also installed on the node.
+    explanation: The node needs no Docker Engine.
+  - id: d
+    text: Only if the CNI plugin supports Docker.
+    explanation: CNI has nothing to do with image formats.
+  correct_option: b
+  explanation: OCI images run on any compliant runtime, whatever tool built them.
