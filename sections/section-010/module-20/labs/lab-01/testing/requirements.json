@@ -1,0 +1,38 @@
+{
+  "context": "kind-astro-ats-164-lab-010-02-01",
+  "cluster": "astro-ats-164-lab-010-02-01",
+  "namespace": "starfleet-164-010-02-01",
+  "resources": [
+    {
+      "kind": "configmap",
+      "name": "scout-start",
+      "namespace": "starfleet-164-010-02-01",
+      "expected": {
+        "metadata": {
+          "name": "scout-start",
+          "namespace": "starfleet-164-010-02-01"
+        }
+      }
+    },
+    {
+      "kind": "deployment",
+      "name": "scout",
+      "namespace": "starfleet-164-010-02-01",
+      "expected": {
+        "metadata": {
+          "name": "scout",
+          "namespace": "starfleet-164-010-02-01"
+        },
+        "spec": {
+          "selector": {
+            "matchLabels": {
+              "app": "scout"
+            }
+          }
+        }
+      },
+      "state": "deployment"
+    }
+  ],
+  "behavior": []
+}

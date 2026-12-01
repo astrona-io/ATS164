@@ -1,0 +1,233 @@
+# Final domain quiz. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats164-final
+course_id: ATS164
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: domain
+  id: final
+  title: Final Domain Quiz
+questions:
+- id: ats164-final-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why containers on many machines need an orchestrator.
+  source_readings:
+  - sections/section-010/module-10/course-010-containers-on-many-machines.md
+  prompt: A container on one of ten machines crashes at night. Without an orchestrator, what happens?
+  options:
+  - id: a
+    text: Another machine starts a copy on its own.
+    explanation: Without an orchestrator, nothing watches the containers across machines.
+  - id: b
+    text: It stays down until a person notices and restarts it.
+    explanation: Correct. That is the problem an orchestrator solves.
+  - id: c
+    text: The container registry restarts it.
+    explanation: A registry only stores images.
+  - id: d
+    text: The image is rebuilt automatically.
+    explanation: Nothing rebuilds or restarts it.
+  correct_option: b
+  explanation: An orchestrator watches every machine and restarts, places and scales containers for you.
+- id: ats164-final-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the jobs of an orchestrator.
+  source_readings:
+  - sections/section-010/module-10/course-020-what-an-orchestrator-does.md
+  prompt: Which of these is a job of a container orchestrator such as Kubernetes?
+  options:
+  - id: a
+    text: Writing the application code.
+    explanation: Developers write the code.
+  - id: b
+    text: Building container images from source.
+    explanation: Image builds happen before deployment, with tools such as Docker or Podman.
+  - id: c
+    text: Placing containers on machines and replacing failed ones.
+    explanation: Correct. Scheduling and self-healing are core jobs.
+  - id: d
+    text: Manufacturing the physical servers.
+    explanation: Kubernetes runs on machines; it does not make them.
+  correct_option: c
+  explanation: An orchestrator places, heals, scales, updates and connects containers.
+- id: ats164-final-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what Cloud Native means.
+  source_readings:
+  - sections/section-010/module-10/course-030-cloud-native-and-kubernetes.md
+  prompt: Which description fits a Cloud Native application best?
+  options:
+  - id: a
+    text: An application that only runs in one public cloud.
+    explanation: Cloud Native applications run on any infrastructure, including your own.
+  - id: b
+    text: A single large program installed by hand on one server.
+    explanation: That is the opposite of Cloud Native.
+  - id: c
+    text: An application in containers, managed by an orchestrator and changed through automation.
+    explanation: Correct.
+  - id: d
+    text: Any application with a web interface.
+    explanation: A web interface says nothing about how it is built or run.
+  correct_option: c
+  explanation: Cloud Native applications are packaged in containers, run on orchestrators and are delivered with automation.
+- id: ats164-final-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell an imperative command from a declarative manifest.
+  source_readings:
+  - sections/section-010/module-20/course-010-imperative-and-declarative.md
+  prompt: Which command is declarative?
+  options:
+  - id: a
+    text: '`kubectl apply -f scout.yaml`'
+    explanation: Correct. You describe the result in a file and Kubernetes works out the steps.
+  - id: b
+    text: '`kubectl create deployment scout --image=...`'
+    explanation: This tells Kubernetes to do one action now.
+  - id: c
+    text: '`kubectl scale deployment scout --replicas=6`'
+    explanation: This is a one-off imperative change.
+  - id: d
+    text: '`kubectl delete pod drifter`'
+    explanation: This is a one-off imperative action.
+  correct_option: a
+  explanation: Declarative management keeps the desired state in files and applies them.
+- id: ats164-final-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the reconcile loop.
+  source_readings:
+  - sections/section-010/module-20/course-020-controllers-and-the-reconcile-loop.md
+  prompt: You delete one pod of a Deployment with three replicas. Why does a new pod appear?
+  options:
+  - id: a
+    text: The kubelet keeps a copy of every deleted pod.
+    explanation: The kubelet does not resurrect deleted pods.
+  - id: b
+    text: The ReplicaSet controller sees two pods where three are wanted and creates one.
+    explanation: Correct. That is the reconcile loop.
+  - id: c
+    text: '`kubectl delete` always creates a replacement.'
+    explanation: '`kubectl delete` only deletes.'
+  - id: d
+    text: The scheduler restores pods it scheduled before.
+    explanation: The scheduler only picks nodes for new pods.
+  correct_option: b
+  explanation: Controllers keep comparing desired and current state and fix the difference.
+- id: ats164-final-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what happens to drift at the next apply.
+  source_readings:
+  - sections/section-010/module-20/course-030-apply-a-manifest.md
+  prompt: What does `kubectl diff -f scout.yaml` show?
+  options:
+  - id: a
+    text: The differences between two Git commits.
+    explanation: It compares the file with the cluster, not commits.
+  - id: b
+    text: The changes that `kubectl apply -f scout.yaml` would make to the live object.
+    explanation: Correct. Nothing is changed.
+  - id: c
+    text: The logs of the scout pods.
+    explanation: Logs come from `kubectl logs`.
+  - id: d
+    text: The events of the Deployment.
+    explanation: Events come from `kubectl get events` or `kubectl describe`.
+  correct_option: b
+  explanation: '`kubectl diff` previews an apply without changing anything.'
+- id: ats164-final-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the CNCF maturity levels in order.
+  source_readings:
+  - sections/section-010/module-30/course-010-the-cncf-and-its-projects.md
+  prompt: A CNCF project has real production users and a healthy group of committers, but no independent security audit yet. Which level fits it best?
+  options:
+  - id: a
+    text: Graduated
+    explanation: Graduation needs a passed security audit.
+  - id: b
+    text: Incubating
+    explanation: Correct.
+  - id: c
+    text: Stable
+    explanation: Stable is a Kubernetes feature stage.
+  - id: d
+    text: Beta
+    explanation: Beta is a Kubernetes feature stage.
+  correct_option: b
+  explanation: Sandbox, incubating, graduated; graduation needs an independent security audit.
+- id: ats164-final-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Describe how the Kubernetes community is organised.
+  source_readings:
+  - sections/section-010/module-30/course-020-how-kubernetes-is-made.md
+  prompt: Where does a large change to Kubernetes start?
+  options:
+  - id: a
+    text: As a Kubernetes Enhancement Proposal (KEP) reviewed by the owning SIG.
+    explanation: Correct.
+  - id: b
+    text: As a vote of the CNCF member companies.
+    explanation: Member companies have no vote on code.
+  - id: c
+    text: As a pull request merged straight into a release.
+    explanation: Large changes need a KEP first.
+  - id: d
+    text: As a sandbox project.
+    explanation: Sandbox is a CNCF project level.
+  correct_option: a
+  explanation: KEPs describe the change, its tests and its path to stable.
+- id: ats164-final-q09
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the Kubernetes release cycle.
+  source_readings:
+  - sections/section-010/module-30/course-020-how-kubernetes-is-made.md
+  prompt: Your cluster runs a Kubernetes minor version that is four minor versions behind the newest. What is the problem?
+  options:
+  - id: a
+    text: None; every minor version gets patches forever.
+    explanation: Only the newest three minor versions get patches.
+  - id: b
+    text: It no longer receives patch releases, including security fixes.
+    explanation: Correct. Upgrade at least once a year.
+  - id: c
+    text: Its pods stop on the next restart.
+    explanation: Old versions keep running; they just get no fixes.
+  - id: d
+    text: kubectl refuses to connect to it.
+    explanation: kubectl supports a version skew, but the real problem is missing fixes.
+  correct_option: b
+  explanation: The project supports the newest three minor versions, about 14 months each.
+- id: ats164-final-q10
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the open standard for each job.
+  source_readings:
+  - sections/section-010/module-30/course-030-open-standards.md
+  prompt: Which pair is matched correctly?
+  options:
+  - id: a
+    text: 'CNI: storage drivers'
+    explanation: CNI is for network plugins.
+  - id: b
+    text: 'CSI: container runtimes'
+    explanation: CSI is for storage drivers.
+  - id: c
+    text: 'CRI: network plugins'
+    explanation: CRI is for container runtimes.
+  - id: d
+    text: 'OCI: container image format'
+    explanation: Correct.
+  correct_option: d
+  explanation: 'OCI: images. CRI: runtime. CNI: network. CSI: storage.'

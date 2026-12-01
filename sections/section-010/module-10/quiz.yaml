@@ -1,0 +1,192 @@
+# Knowledge check for section 010, module 10. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats164-010-01
+course_id: ATS164
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Why Kubernetes And Cloud Native
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats164-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what a container engine does not do on its own.
+  source_readings:
+  - sections/section-010/module-10/course-010-containers-on-many-machines.md
+  prompt: A web container runs with Podman on one server. The server loses power. What happens to the container?
+  options:
+  - id: a
+    text: Podman starts it again on another server.
+    explanation: A container engine manages containers on its own machine only. It knows nothing about other servers.
+  - id: b
+    text: It is gone until someone starts it again, because nothing moves it to another machine.
+    explanation: Correct. Moving work to a healthy machine is the job of an orchestrator.
+  - id: c
+    text: Kubernetes in the image restarts it.
+    explanation: A container image does not contain an orchestrator.
+  - id: d
+    text: The container keeps running from memory.
+    explanation: A machine without power runs nothing.
+  correct_option: b
+  explanation: A container engine runs containers on one machine. When that machine fails, its containers are gone until a person or an orchestrator starts them elsewhere.
+- id: ats164-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: List the jobs of running containers on many machines.
+  source_readings:
+  - sections/section-010/module-10/course-010-containers-on-many-machines.md
+  prompt: Which job is placement?
+  options:
+  - id: a
+    text: Giving clients one stable address for a set of containers.
+    explanation: That is service discovery and load balancing.
+  - id: b
+    text: Replacing an old version with a new one a few copies at a time.
+    explanation: That is a rolling update.
+  - id: c
+    text: Choosing a machine with enough free CPU and memory for a new container.
+    explanation: Correct. In Kubernetes, the scheduler does this.
+  - id: d
+    text: Starting more copies when traffic grows.
+    explanation: That is scaling.
+  correct_option: c
+  explanation: Placement means picking a machine for each new container, based on the free CPU and memory.
+- id: ats164-010-01-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Define a cluster and a node.
+  source_readings:
+  - sections/section-010/module-10/course-010-containers-on-many-machines.md
+  prompt: In Kubernetes, what is a node?
+  options:
+  - id: a
+    text: One machine, real or virtual, that belongs to the cluster.
+    explanation: Correct. Your playground has two nodes, both running as containers on your computer.
+  - id: b
+    text: One running container.
+    explanation: A container runs inside a pod on a node.
+  - id: c
+    text: A group of identical pods.
+    explanation: A Deployment keeps a group of identical pods running.
+  - id: d
+    text: The command-line tool that talks to the cluster.
+    explanation: That is kubectl.
+  correct_option: a
+  explanation: A cluster is a group of machines that Kubernetes treats as one pool; each machine is a node.
+- id: ats164-010-01-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain self-healing with a Deployment.
+  source_readings:
+  - sections/section-010/module-10/course-020-what-an-orchestrator-does.md
+  prompt: A Deployment wants three replicas. You delete one of its pods. What does `kubectl get pods` show a moment later?
+  options:
+  - id: a
+    text: Two pods, until you run `kubectl scale`.
+    explanation: The Deployment does not wait for you. It sees two pods where three are wanted.
+  - id: b
+    text: Three pods, and the deleted pod is back with the same name.
+    explanation: The replacement is a new pod with a new name.
+  - id: c
+    text: No pods, because deleting one pod stops the whole Deployment.
+    explanation: Deleting one pod does not delete the Deployment.
+  - id: d
+    text: Three pods, one of them new, with a new name and a short age.
+    explanation: Correct. Kubernetes starts a new pod to reach the wanted count again.
+  correct_option: d
+  explanation: The Deployment keeps working towards its replica count, so it replaces the deleted pod with a new one.
+- id: ats164-010-01-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Define a pod.
+  source_readings:
+  - sections/section-010/module-10/course-020-what-an-orchestrator-does.md
+  prompt: Which statement about a pod is true?
+  options:
+  - id: a
+    text: A pod is a machine of the cluster.
+    explanation: A machine of the cluster is a node.
+  - id: b
+    text: A pod is the smallest unit Kubernetes manages, with one or more containers that share a network address.
+    explanation: Correct. Kubernetes runs containers inside pods.
+  - id: c
+    text: A pod is a saved container image.
+    explanation: An image is stored in a registry; a pod runs containers from images.
+  - id: d
+    text: A pod keeps a number of identical copies running.
+    explanation: That is what a Deployment does.
+  correct_option: b
+  explanation: Kubernetes does not run a bare container. It runs pods, and each pod holds one or more containers.
+- id: ats164-010-01-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Scale a Deployment with kubectl.
+  source_readings:
+  - sections/section-010/module-10/course-020-what-an-orchestrator-does.md
+  prompt: Which command makes the Deployment `bridge` in namespace `starfleet` run five pods?
+  options:
+  - id: a
+    text: '`kubectl -n starfleet run bridge --replicas=5`'
+    explanation: '`kubectl run` creates a single pod, not more copies of a Deployment.'
+  - id: b
+    text: '`kubectl -n starfleet create deployment bridge --replicas=5`'
+    explanation: The Deployment already exists, so create fails.
+  - id: c
+    text: '`kubectl -n starfleet scale deployment bridge --replicas=5`'
+    explanation: Correct. `kubectl scale` changes the replica count of an existing Deployment.
+  - id: d
+    text: '`kubectl -n starfleet get deployment bridge --replicas=5`'
+    explanation: '`kubectl get` only reads objects.'
+  correct_option: c
+  explanation: '`kubectl scale deployment <name> --replicas=<n>` changes how many pods the Deployment keeps running.'
+- id: ats164-010-01-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what Cloud Native means.
+  source_readings:
+  - sections/section-010/module-10/course-030-cloud-native-and-kubernetes.md
+  prompt: A team runs its own Kubernetes cluster in its own data centre. Its applications are container images that automation starts, scales and replaces. Is this Cloud Native?
+  options:
+  - id: a
+    text: Yes. Cloud Native is about how applications are built and run, not about who owns the machines.
+    explanation: Correct. The CNCF definition names public, private and hybrid clouds.
+  - id: b
+    text: No. Only applications in a public cloud are Cloud Native.
+    explanation: Cloud Native does not require a public cloud.
+  - id: c
+    text: No. Cloud Native requires serverless functions.
+    explanation: Serverless is one Cloud Native model, not a requirement.
+  - id: d
+    text: Only if the cluster has more than ten nodes.
+    explanation: The size of the cluster does not decide it.
+  correct_option: a
+  explanation: Cloud Native describes applications built to run on machines that come and go, managed by automation, in any kind of cloud.
+- id: ats164-010-01-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Describe where Kubernetes came from.
+  source_readings:
+  - sections/section-010/module-10/course-030-cloud-native-and-kubernetes.md
+  prompt: Which statement about the history of Kubernetes is true?
+  options:
+  - id: a
+    text: A cloud provider owns Kubernetes and sells licences for it.
+    explanation: Kubernetes is open source and hosted by a foundation.
+  - id: b
+    text: Kubernetes started in 2020 as a CNCF sandbox project.
+    explanation: Kubernetes was released in 2014 and joined the CNCF at its founding.
+  - id: c
+    text: Kubernetes replaced the Linux kernel in container hosts.
+    explanation: Kubernetes runs on top of Linux machines.
+  - id: d
+    text: Google released it as open source in 2014 and gave it to the CNCF, where it was the first project.
+    explanation: Correct. It was also the first CNCF project to graduate, in 2018.
+  correct_option: d
+  explanation: Kubernetes grew from Google experience with Borg, was released in 2014 and became the first CNCF project.

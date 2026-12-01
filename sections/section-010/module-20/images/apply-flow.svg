@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 220" width="780" height="220" role="img" aria-labelledby="title desc">
+  <title id="title">From manifest file to running pods</title>
+  <desc id="desc">Left to right: the file scout.yaml with replicas 4; kubectl apply sends it to the API server; the API server stores the desired state; the Deployment and ReplicaSet controllers read it and create or delete pods until four run.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; }
+    .ask { fill: #fff7e0; stroke: #b7791f; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; }
+    .drop { fill: #fde8e8; stroke: #c53030; }
+    .box, .ask, .ok, .drop { stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .good { fill: #2f855a; }
+    .bad { fill: #c53030; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .okline { fill: none; stroke: #2f855a; stroke-width: 1.75; }
+    .dashed { fill: none; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#2f855a" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowbad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#c53030" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+<rect class="ask" x="20" y="60" width="140" height="70" rx="8"/>
+  <text class="strong" x="90" y="88" text-anchor="middle">scout.yaml</text>
+  <text class="code" x="90" y="112" text-anchor="middle">replicas: 4</text>
+  <path class="line" d="M160 95 L215 95" marker-end="url(#arrow)"/>
+  <text class="code" x="187" y="80" text-anchor="middle">apply</text>
+  <rect class="box" x="220" y="60" width="150" height="70" rx="8"/>
+  <text class="strong" x="295" y="88" text-anchor="middle">API server</text>
+  <text x="295" y="112" text-anchor="middle">stores the spec</text>
+  <path class="line" d="M370 95 L415 95" marker-end="url(#arrow)"/>
+  <rect class="box" x="420" y="60" width="170" height="70" rx="8"/>
+  <text class="strong" x="505" y="88" text-anchor="middle">controllers</text>
+  <text x="505" y="112" text-anchor="middle">Deployment, ReplicaSet</text>
+  <path class="okline" d="M590 95 L635 95" marker-end="url(#arrowok)"/>
+  <rect class="ok" x="640" y="40" width="120" height="110" rx="8"/>
+  <text class="strong" x="700" y="65" text-anchor="middle">pods</text>
+  <text class="code" x="700" y="90" text-anchor="middle">scout-...</text>
+  <text class="code" x="700" y="110" text-anchor="middle">x 4</text>
+  <text class="label" x="20" y="190">kubectl scale changes only the live object; the next apply of the file sets it back.</text>
+</svg>

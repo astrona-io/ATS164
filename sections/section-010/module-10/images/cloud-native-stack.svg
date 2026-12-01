@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img" aria-labelledby="title desc">
+  <title id="title">The layers of a cloud native platform</title>
+  <desc id="desc">Three layers. Top: applications packaged as container images, such as shop, payments and search. Middle: Kubernetes, which places, heals, scales and connects them. Bottom: the machines of a laptop, a data centre or a public cloud.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; }
+    .ask { fill: #fff7e0; stroke: #b7791f; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; }
+    .drop { fill: #fde8e8; stroke: #c53030; }
+    .box, .ask, .ok, .drop { stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .good { fill: #2f855a; }
+    .bad { fill: #c53030; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .okline { fill: none; stroke: #2f855a; stroke-width: 1.75; }
+    .dashed { fill: none; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#2f855a" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowbad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#c53030" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+<rect class="ok" x="30" y="30" width="700" height="80" rx="8"/>
+  <text class="label" x="50" y="55">APPLICATIONS IN CONTAINER IMAGES</text>
+  <rect class="box" x="50" y="65" width="150" height="34" rx="6"/><text class="code" x="125" y="87" text-anchor="middle">shop</text>
+  <rect class="box" x="215" y="65" width="150" height="34" rx="6"/><text class="code" x="290" y="87" text-anchor="middle">payments</text>
+  <rect class="box" x="380" y="65" width="150" height="34" rx="6"/><text class="code" x="455" y="87" text-anchor="middle">search</text>
+  <rect class="box" x="545" y="65" width="165" height="34" rx="6"/><text class="code" x="627" y="87" text-anchor="middle">...</text>
+  <rect class="ask" x="30" y="130" width="700" height="70" rx="8"/>
+  <text class="strong" x="380" y="160" text-anchor="middle">Kubernetes</text>
+  <text x="380" y="184" text-anchor="middle">places, heals, scales, updates and connects the containers</text>
+  <rect class="box" x="30" y="220" width="700" height="70" rx="8"/>
+  <text class="label" x="50" y="245">MACHINES</text>
+  <text x="150" y="275" text-anchor="middle">laptop (kind)</text>
+  <text x="380" y="275" text-anchor="middle">own data centre</text>
+  <text x="610" y="275" text-anchor="middle">public cloud</text>
+  <text class="label" x="30" y="318">The same manifests run on every kind of machine, because Kubernetes hides the machines.</text>
+</svg>
