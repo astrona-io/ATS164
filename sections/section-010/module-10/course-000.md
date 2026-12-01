@@ -21,7 +21,7 @@ You start with **Containers On Many Machines**, which shows the work an operator
 
 ## Before you start
 
-You need a terminal and the commands `cd`, `ls` and `cat`. You should know what a container image is: a packaged file system and start command from which a container engine such as Docker or Podman starts a container.
+You need a terminal and the commands `cd`, `ls` and `cat`, from [Linux Fundamentals: Linux And The Shell](https://github.com/astrona-io/ATS148). You should know what a container image is: a packaged file system and start command from which a container engine such as Docker or Podman starts a container. [Docker Fundamentals: Container Basics](https://github.com/astrona-io/ATS136) and [Podman Fundamentals: Containers And Images](https://github.com/astrona-io/ATS143) teach images and containers, and [Docker Fundamentals: Multi-Container Apps](https://github.com/astrona-io/ATS141) shows the limits of running several containers on one machine, which this module starts from.
 
 ## Your playground
 

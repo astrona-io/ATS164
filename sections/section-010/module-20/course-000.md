@@ -21,7 +21,7 @@ After this module, you can:
 
 ## Before you start
 
-You should know what a pod, a Deployment and a node are, from the module Why Container Orchestration. You need a text editor in the terminal; the pages use `nano`.
+You should know what a pod, a Deployment and a node are, from the module Why Container Orchestration. The manifests are YAML maps and lists, which you wrote in [YAML & Config Fundamentals: YAML Syntax](https://github.com/astrona-io/ATS161); [YAML & Config Fundamentals: Config In Practice](https://github.com/astrona-io/ATS163) showed a first Kubernetes manifest. You need a text editor in the terminal; the pages use `nano`, from [Linux Fundamentals: Files And The Filesystem](https://github.com/astrona-io/ATS149).
 
 ## Your playground
 

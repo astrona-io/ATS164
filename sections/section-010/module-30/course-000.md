@@ -21,7 +21,7 @@ After this module, you can:
 
 ## Before you start
 
-You should know what a node and a pod are. The last part uses `kubectl get` with the `-o wide` option, which you met in the module Why Container Orchestration.
+You should know what a node and a pod are. The last part uses `kubectl get` with the `-o wide` option, which you met in the module Why Container Orchestration. It also names the image format and the registries from [Docker Fundamentals: Images And Registries](https://github.com/astrona-io/ATS137), and the runtime containerd, which you met in [Docker Fundamentals: Container Basics](https://github.com/astrona-io/ATS136).
 
 ## Your playground
 
