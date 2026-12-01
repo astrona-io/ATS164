@@ -1,6 +1,6 @@
 # Summary
 
-The Cloud Native Computing Foundation (CNCF), part of the Linux Foundation since 2015, gives cloud native open source projects a neutral home. It owns their trademarks, pays for shared services and runs events and certifications, while each project's maintainers keep the technical decisions. Projects move through three maturity levels: sandbox, incubating and graduated. The Technical Oversight Committee decides the moves, and Kubernetes was the first project to graduate, in 2018.
+The Cloud Native Computing Foundation (CNCF), part of the Linux Foundation since 2015, gives Cloud Native open source projects a neutral home. It owns their trademarks, pays for shared services and runs events and certifications, while each project's maintainers keep the technical decisions. Projects move through three maturity levels: sandbox, incubating and graduated. The Technical Oversight Committee decides the moves, and Kubernetes was the first project to graduate, in 2018.
 
 The Kubernetes community works in special interest groups (SIGs), each owning one area such as SIG Node, SIG Network or SIG Storage, with an elected Steering Committee for governance. A larger change starts as a Kubernetes Enhancement Proposal (KEP) and moves through the alpha, beta and stable stages. Kubernetes ships about three minor versions a year and supports the newest three, so each minor version gets about 14 months of patches.
 

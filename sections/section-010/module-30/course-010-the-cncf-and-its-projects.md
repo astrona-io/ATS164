@@ -28,7 +28,7 @@ The Technical Oversight Committee (TOC) of the CNCF decides when a project moves
 
 The drawing shows the path from sandbox to graduated. A higher level is a signal about the health of the project and its community. It is not a guarantee that the project fits your problem.
 
-## The cloud native landscape
+## The Cloud Native landscape
 
 Because there are so many projects, the CNCF publishes the Cloud Native Landscape, an interactive map at landscape.cncf.io. It groups CNCF projects and many commercial products into areas such as orchestration, runtime, networking, storage, observability and application delivery. The landscape is a good place to find the tools that do one job and see which of them are CNCF projects.
 

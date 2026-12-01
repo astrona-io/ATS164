@@ -4,7 +4,7 @@ A container engine such as Docker or Podman runs containers on one machine. As s
 
 Kubernetes is that orchestrator. It treats a group of machines, called nodes, as one cluster. It runs your containers inside pods, and a Deployment keeps a chosen number of identical pods running. When a pod disappears, the Deployment starts a new one; when you ask for more replicas, Kubernetes places and starts them.
 
-Cloud native describes applications that are built to run on machines that come and go, managed by automation. Microservices, immutable infrastructure, declarative configuration and elastic scaling are its typical ideas, and Kubernetes is built around them. Google released Kubernetes as open source in 2014 and gave it to the Cloud Native Computing Foundation (CNCF), where it was the first project and the first to graduate.
+Cloud Native describes applications that are built to run on machines that come and go, managed by automation. Microservices, immutable infrastructure, declarative configuration and elastic scaling are its typical ideas, and Kubernetes is built around them. Google released Kubernetes as open source in 2014 and gave it to the Cloud Native Computing Foundation (CNCF), where it was the first project and the first to graduate.
 
 Key facts to remember:
 

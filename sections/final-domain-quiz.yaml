@@ -58,17 +58,17 @@ questions:
 - id: ats164-final-q03
   type: single_choice
   difficulty: beginner
-  learning_objective: Explain what cloud native means.
+  learning_objective: Explain what Cloud Native means.
   source_readings:
   - sections/section-010/module-10/course-030-cloud-native-and-kubernetes.md
-  prompt: Which description fits a cloud native application best?
+  prompt: Which description fits a Cloud Native application best?
   options:
   - id: a
     text: An application that only runs in one public cloud.
-    explanation: Cloud native applications run on any infrastructure, including your own.
+    explanation: Cloud Native applications run on any infrastructure, including your own.
   - id: b
     text: A single large program installed by hand on one server.
-    explanation: That is the opposite of cloud native.
+    explanation: That is the opposite of Cloud Native.
   - id: c
     text: An application in containers, managed by an orchestrator and changed through automation.
     explanation: Correct.
@@ -76,7 +76,7 @@ questions:
     text: Any application with a web interface.
     explanation: A web interface says nothing about how it is built or run.
   correct_option: c
-  explanation: Cloud native applications are packaged in containers, run on orchestrators and are delivered with automation.
+  explanation: Cloud Native applications are packaged in containers, run on orchestrators and are delivered with automation.
 - id: ats164-final-q04
   type: single_choice
   difficulty: beginner

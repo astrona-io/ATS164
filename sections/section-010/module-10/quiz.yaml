@@ -149,25 +149,25 @@ questions:
 - id: ats164-010-01-q07
   type: single_choice
   difficulty: beginner
-  learning_objective: Explain what cloud native means.
+  learning_objective: Explain what Cloud Native means.
   source_readings:
   - sections/section-010/module-10/course-030-cloud-native-and-kubernetes.md
-  prompt: A team runs its own Kubernetes cluster in its own data centre. Its applications are container images that automation starts, scales and replaces. Is this cloud native?
+  prompt: A team runs its own Kubernetes cluster in its own data centre. Its applications are container images that automation starts, scales and replaces. Is this Cloud Native?
   options:
   - id: a
-    text: Yes. Cloud native is about how applications are built and run, not about who owns the machines.
+    text: Yes. Cloud Native is about how applications are built and run, not about who owns the machines.
     explanation: Correct. The CNCF definition names public, private and hybrid clouds.
   - id: b
-    text: No. Only applications in a public cloud are cloud native.
-    explanation: Cloud native does not require a public cloud.
+    text: No. Only applications in a public cloud are Cloud Native.
+    explanation: Cloud Native does not require a public cloud.
   - id: c
-    text: No. Cloud native requires serverless functions.
-    explanation: Serverless is one cloud native model, not a requirement.
+    text: No. Cloud Native requires serverless functions.
+    explanation: Serverless is one Cloud Native model, not a requirement.
   - id: d
     text: Only if the cluster has more than ten nodes.
     explanation: The size of the cluster does not decide it.
   correct_option: a
-  explanation: Cloud native describes applications built to run on machines that come and go, managed by automation, in any kind of cloud.
+  explanation: Cloud Native describes applications built to run on machines that come and go, managed by automation, in any kind of cloud.
 - id: ats164-010-01-q08
   type: single_choice
   difficulty: beginner

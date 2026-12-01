@@ -2,7 +2,7 @@
 
 A container packages an application with its files and libraries, so it runs the same way on every machine. That solves the "it works on my laptop" problem. It does not solve the next problem: who starts the containers, on which machine, and what happens when one of them stops at three in the morning?
 
-This module explains the work that appears when you run many containers on many machines, what a container orchestrator does about it, and how Kubernetes fits into the cloud native way of building and running software.
+This module explains the work that appears when you run many containers on many machines, what a container orchestrator does about it, and how Kubernetes fits into the Cloud Native way of building and running software.
 
 **KCNA link:** Cloud Native Architecture — Cloud Native Ecosystem and Principles; Kubernetes Fundamentals — Containerization
 
@@ -13,11 +13,11 @@ After this module, you can:
 - list the tasks that become hard when you run containers by hand on several machines;
 - explain what a container orchestrator does: scheduling, self-healing, scaling, rolling updates and service discovery;
 - see Kubernetes replace a deleted pod and scale a Deployment on a real cluster;
-- explain what cloud native means, and where Kubernetes came from.
+- explain what Cloud Native means, and where Kubernetes came from.
 
 ## How the module is laid out
 
-You start with **Containers On Many Machines**, which shows the work an operator does by hand without an orchestrator. **What An Orchestrator Does** shows the same work done by Kubernetes on your playground. **Cloud Native And Kubernetes** places Kubernetes in the wider cloud native picture and tells where it came from. The module has no lab; a knowledge check closes it.
+You start with **Containers On Many Machines**, which shows the work an operator does by hand without an orchestrator. **What An Orchestrator Does** shows the same work done by Kubernetes on your playground. **Cloud Native And Kubernetes** places Kubernetes in the wider Cloud Native picture and tells where it came from. The module has no lab; a knowledge check closes it.
 
 ## Before you start
 
